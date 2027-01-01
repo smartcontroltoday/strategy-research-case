@@ -91,7 +91,7 @@ flowchart LR
 | Path | Content |
 |---|---|
 | `mql5/` | the expert advisor; also exports bars and indicator values |
-| `pine/` | the same rules for TradingView, used by the owner; not part of the comparison |
+| `pine/` | the same rules for TradingView, used by the owner; not part of the comparison ([differences](docs/PINE.md)) |
 | `src/ema_case/` | Python package |
 | `reports/mt5/` | original tester reports |
 | `reports/results/` | trade lists and derived numbers |
