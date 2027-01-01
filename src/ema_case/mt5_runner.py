@@ -166,9 +166,19 @@ def _sizes(folder: Path) -> dict[Path, int]:
 
 
 def run_tester(
-    mt5: Installation, start: datetime, end: datetime, out: Path, *, open_holdout: bool = False, timeout: int = 7200
-) -> None:
-    """Run one test and collect the raw report, exports and tester journal in ``out`` (not committed)."""
+    mt5: Installation,
+    start: datetime,
+    end: datetime,
+    out: Path,
+    *,
+    open_holdout: bool = False,
+    timeout: int = 7200,
+) -> str:
+    """Run one test and collect the raw report, exports and tester journal in ``out`` (not committed).
+
+    Returns the account number from the terminal log, so that the caller can prove that a published
+    report does not contain it. It must not be printed or stored.
+    """
     if not open_holdout:
         require_development(end)
     if terminal_running():
@@ -194,7 +204,7 @@ def run_tester(
     agent_before = {folder: _sizes(folder / "logs") for folder in agents.glob("Agent-*")}
     process = mt5.start(rf"{WINDOWS_ROOT}\terminal64.exe", r"/config:C:\ema_rsi_atr.ini")
     try:
-        _watch(process, terminal_log, terminal_before, timeout)
+        login = _watch(process, terminal_log, terminal_before, timeout)
     finally:
         config.unlink(missing_ok=True)
         parameters.unlink(missing_ok=True)
@@ -214,9 +224,10 @@ def run_tester(
         if len(found) != 1:
             raise Mt5Error(f"expected one {export}, found {len(found)}")
         shutil.move(found[0], out / export)
+    return login
 
 
-def _watch(process: subprocess.Popen[bytes], logs: Path, before: dict[Path, int], timeout: int) -> None:
+def _watch(process: subprocess.Popen[bytes], logs: Path, before: dict[Path, int], timeout: int) -> str:
     """Wait for the terminal to close itself. Stop it if the account is not a demo account."""
     deadline = time.monotonic() + timeout
     verified = False
@@ -235,6 +246,10 @@ def _watch(process: subprocess.Popen[bytes], logs: Path, before: dict[Path, int]
             raise Mt5Error("timeout")
     if not verified:
         raise Mt5Error("the log does not confirm a demo account")
+    found = re.search(r"'(\d+)': authorized on", text)
+    if not found:
+        raise Mt5Error("the log names no account")
+    return found.group(1)
 
 
 def clean(mt5: Installation) -> None:

@@ -49,9 +49,7 @@ def _commit(repo: Path) -> str:
     return git("rev-parse", "HEAD")
 
 
-def open_once(
-    log: Path, engine: str, command: str, repo: Path, retry_reason: str | None = None
-) -> dict[str, Any]:
+def open_once(log: Path, engine: str, command: str, repo: Path, retry_reason: str | None = None) -> dict[str, Any]:
     """Log the opening for one engine. A second one is refused.
 
     The only exception is a run that failed technically: it must be logged as ``failed`` and the

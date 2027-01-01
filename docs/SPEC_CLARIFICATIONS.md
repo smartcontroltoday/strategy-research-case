@@ -86,3 +86,12 @@ dated and committed before any run that it affects. Nothing in this file changes
     that reproduces it are in docs/DATA.md.
 24. Python uses spread from the bar, no extra slippage and no commission in the base case, because the tester was run
     without delay and the broker charges no commission on this symbol. Item 15 varies them.
+
+## 2027-01-01, after the first Python run on development data
+
+25. The export contains H1 bars with an impossible `spread` field: -334,610 and -335,116 points on 2025-08-11 at 17:00
+    and 18:00 server time, and two zeros in the 2023 warm-up. Taken literally, they let a short position "buy back" gold
+    at 12.45 USD and turned a net result of about 3,000 USD into 36,515.79 USD. A spread of zero or less is replaced by
+    the last valid one. This is what the MT5 tester does ("If the spread is less than or equal to zero in the historical
+    data, then the last known spread is used", mql5.com/en/docs/runtime/testing). Every replacement is counted and listed
+    in the results. The rule applies to every period, the holdout included.
