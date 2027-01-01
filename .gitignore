@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+dist/
+out/
+.env
+.DS_Store
+*.ex5
+*.log
+# Broker market data: never committed (see docs/DATA.md)
+data/broker/
