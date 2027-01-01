@@ -312,8 +312,8 @@ Reconciliation on the holdout:
 
 Two of three criteria are missed in both engines, so the verdict does not depend on which engine is believed. The period
 ended 569 USD up in MT5, but equity had fallen by 29 % by the middle of October, and the gain comes from November and
-December. A profit of 569 USD on 59 trades is also well inside what chance produces here: the largest single losses are
-of the same size.
+December. A profit of 569 USD on 59 trades says little: two more stops like the two largest
+ones (398.70 and 381.20 USD) would have erased it.
 
 The two "delayed entry" trades are days on which the first quote itself came at 01:05. The EA did not have to repeat an
 order; Python books the entry on the 01:00 bar in any case.
@@ -336,8 +336,8 @@ Log of every opening, written by the program before each run:
 * The hypothesis was that an EMA cross confirmed by momentum starts moves large enough to pay for costs. The profit
   factor after costs was 1.12 in development and 1.06 in the holdout. Neither is distinguishable from no edge: 29.5 % of
   the resampled development histories end with a loss.
-* The size is too large for the deposit. Drawdowns near 30 % in both periods come from 10 oz on 10,000 USD while hourly
-  ranges were several times those of 2024. A smaller size would lower the drawdown but not raise the profit factor, and
+* The size is too large for the deposit. Drawdowns near 30 % in both periods come from 10 oz on 10,000 USD while the median
+  hourly ATR was 16.4 USD in the holdout against 4.0 to 6.6 USD in the quarters of 2024. A smaller size would lower the drawdown but not raise the profit factor, and
   trying it now would be fitting to data already seen.
 * The holdout is used up. A changed version of this strategy would need new data.
 * What did work is the comparison of two engines. It found a broker rule (no orders before 01:05) and corrupt spreads
