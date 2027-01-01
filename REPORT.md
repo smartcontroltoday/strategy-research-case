@@ -3,10 +3,17 @@
 **Question.** Does a textbook trend entry on XAUUSD H1 survive real costs and unseen data, judged by criteria written
 before the first backtest? And do two independent engines, MetaTrader 5 and a Python port, agree about it?
 
-**Short answer.**
+**Short answer.** No, and yes. The strategy fails its criteria on unseen data: the small profit is not worth the
+drawdown taken for it. The engines agree on every trade and on the verdict.
 
 <!-- BEGIN verdict -->
-_The holdout has not been opened._
+| Criterion | MT5 | Python |
+|---|---:|---:|
+| Profit factor >= 1.15 | 1.0587 (FAIL) | 1.0580 (FAIL) |
+| Maximum equity drawdown <= 20 % | 29.05 % (FAIL) | 29.51 % (FAIL) |
+| At least 30 trades | 59 (pass) | 59 (pass) |
+
+**Verdict: FAIL.**
 <!-- END verdict -->
 
 The strategy was written for this study. It is not sold, not recommended, and nothing here is financial advice.
@@ -254,30 +261,89 @@ which ignores that large trades came in clusters.
 ## 4. Holdout
 
 <!-- BEGIN holdout-results -->
-_The holdout has not been opened._
+|  | MT5 | Python |
+|---|---:|---:|
+| Trades | 59 | 59 |
+| Net profit, USD | 568.80 | 559.20 |
+| Profit factor (net of costs) | 1.0587 | 1.0580 |
+| Maximum equity drawdown | 29.05 % | 29.51 % |
+| Winning trades | 35.6 % | 35.6 % |
+| Swap, USD | -70.30 | -70.30 |
+| Commission, USD | 0.00 | 0.00 |
 <!-- END holdout-results -->
 
 <!-- BEGIN holdout-tester -->
-_The holdout has not been opened._
+| Item | Value |
+|---|---|
+| Symbol, timeframe, dates given to the tester | XAUUSD, H1 (2026.07.01 - 2027.01.01) |
+| First and last bar (server time) | 2026-07-01 01:00:00 / 2026-12-31 23:00:00 |
+| H1 bars in the period / warm-up bars | 2998 / 8821 |
+| Modelling | every tick based on real ticks |
+| History quality (as printed) | 100% real ticks |
+| Ticks | 48,709,612 |
+| Terminal build | 6230 |
+| Delayed / lost entries, refused stop levels | 0 / 0, 0 |
+| Bars with an impossible spread, replaced in Python | 0 |
 <!-- END holdout-tester -->
 
 Reconciliation on the holdout:
 
 <!-- BEGIN holdout-match -->
-_The holdout has not been opened._
+| Check | Result | Target |
+|---|---:|---:|
+| Trades in MT5 / Python | 59 / 59 |  |
+| Matched by side and entry bar | 59 (100.00 %) | >= 95 % |
+| Net profit MT5 / Python, USD | 568.80 / 559.20 |  |
+| Net profit difference | -9.60 USD (1.69 %) | <= 5 % |
+| Difference relative to MT5 gross profit | 0.09 % |  |
+| Target met | yes |  |
 <!-- END holdout-match -->
 
 <!-- BEGIN holdout-categories -->
-_The holdout has not been opened._
+| Category | Cause | Trades | Net difference, USD | Sum of absolute differences, USD |
+|---|---|---:|---:|---:|
+| delayed entry | quotes start before the trade session (01:05), so MT5 enters after the bar's open | 2 | 7.30 | 7.30 |
+| entry spread | buy entry: the first tick's spread differs from the spread field of the bar | 25 | 3.70 | 28.10 |
+| exit tick | same entry and level; MT5 fills at the first tick beyond the level, Python at the level | 30 | -20.60 | 83.00 |
+| identical | same entry and exit price | 2 | 0.00 | 0.00 |
 <!-- END holdout-categories -->
+
+![Equity and drawdown, holdout](reports/charts/holdout_equity.png)
+
+Two of three criteria are missed in both engines, so the verdict does not depend on which engine is believed. The period
+ended 569 USD up in MT5, but equity had fallen by 29 % by the middle of October, and the gain comes from November and
+December. A profit of 569 USD on 59 trades is also well inside what chance produces here: the largest single losses are
+of the same size.
+
+The two "delayed entry" trades are days on which the first quote itself came at 01:05. The EA did not have to repeat an
+order; Python books the entry on the 01:00 bar in any case.
 
 Log of every opening, written by the program before each run:
 
 <!-- BEGIN holdout-log -->
-_The holdout has not been opened._
+| UTC | Engine | Event | Command or detail | Commit |
+|---|---|---|---|---|
+| 2027-01-01T00:53:13+00:00 | mt5 | opened | `ema-case mt5-run holdout --open-holdout` | 9c023faf68 |
+| 2027-01-01T00:53:48+00:00 | mt5 | finished | `report and export written` |  |
+| 2027-01-01T00:53:48+00:00 | python | opened | `ema-case python-run holdout --open-holdout` | 9c023faf68 |
+| 2027-01-01T00:53:49+00:00 | python | finished | `results written` |  |
 <!-- END holdout-log -->
 
-## 5. Limitations
+## 5. Conclusion
+
+**FAIL**, by the criteria of SPEC_STRATEGY.md.
+
+* The hypothesis was that an EMA cross confirmed by momentum starts moves large enough to pay for costs. The profit
+  factor after costs was 1.12 in development and 1.06 in the holdout. Neither is distinguishable from no edge: 29.5 % of
+  the resampled development histories end with a loss.
+* The size is too large for the deposit. Drawdowns near 30 % in both periods come from 10 oz on 10,000 USD while hourly
+  ranges were several times those of 2024. A smaller size would lower the drawdown but not raise the profit factor, and
+  trying it now would be fitting to data already seen.
+* The holdout is used up. A changed version of this strategy would need new data.
+* What did work is the comparison of two engines. It found a broker rule (no orders before 01:05) and corrupt spreads
+  that would have multiplied the Python result by ten.
+
+## 6. Limitations
 
 * One instrument, one broker, one demo account's price history. Live fills would be worse than the tester's, which fills
   the full size at once and without delay.

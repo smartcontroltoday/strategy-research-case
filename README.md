@@ -16,8 +16,17 @@ procedure around it:
 Holdout, 2026-07-01 to 2026-12-31:
 
 <!-- BEGIN verdict -->
-_The holdout has not been opened._
+| Criterion | MT5 | Python |
+|---|---:|---:|
+| Profit factor >= 1.15 | 1.0587 (FAIL) | 1.0580 (FAIL) |
+| Maximum equity drawdown <= 20 % | 29.05 % (FAIL) | 29.51 % (FAIL) |
+| At least 30 trades | 59 (pass) | 59 (pass) |
+
+**Verdict: FAIL.**
 <!-- END verdict -->
+
+The period ended with a small profit (568.80 USD in MT5, 559.20 USD in Python) after a drawdown of 29 %. By the criteria
+written in advance that is a failure, and it is reported as one.
 
 Agreement of the two engines on the development period, 2024-01-01 to 2026-06-30:
 
