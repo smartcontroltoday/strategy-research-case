@@ -74,3 +74,15 @@ dated and committed before any run that it affects. Nothing in this file changes
     orders, not the result; the effect on the result was not known when this was written.
 20. Python enters at the bar's open price in these cases, because H1 bars do not show when the session opens. The
     price difference is reported as a reconciliation category.
+
+## 2027-01-01, before the first Python run
+
+21. Item 11 for Python, in full: inside a bar the best price (limited by the target) is assumed to come before the worst
+    price (limited by the stop). The running peak is updated with the first and the fall measured at the second. H1
+    bars do not show the real order, so this is an upper bound of the drawdown, in line with item 7.
+22. Swap is charged for every midnight of server time the position is held over, with the multiplier of the day that
+    ends (Wednesday 3, other working days 1, weekend 0), as the contract specification of the tester states.
+23. Server time is New York time + 7 hours (UTC+2 in US winter time, UTC+3 in US summer time). Evidence and the command
+    that reproduces it are in docs/DATA.md.
+24. Python uses spread from the bar, no extra slippage and no commission in the base case, because the tester was run
+    without delay and the broker charges no commission on this symbol. Item 15 varies them.
