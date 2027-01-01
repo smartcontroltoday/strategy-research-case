@@ -30,7 +30,10 @@ bool     g_held = false;          // was a position open after the previous tick
 double   g_stop_distance   = 0;   // price distances for the position whose levels are not set yet
 double   g_target_distance = 0;
 int      g_level_retries   = 0;
-int      g_rejected_orders = 0;
+int      g_entry_way       = 0;   // +1 or -1 while an entry for the forming bar is still to be filled
+double   g_entry_atr       = 0;
+int      g_delayed_entries = 0;   // entries the broker did not accept at the first tick
+int      g_lost_entries    = 0;   // entries not accepted during the whole bar
 int      g_first_spread    = -1;  // spread of the first tick of the forming bar, in points
 int      g_file = INVALID_HANDLE;
 
@@ -74,7 +77,8 @@ double OnTester()
   {
    if(g_file != INVALID_HANDLE)
       WriteBar(0);                // the last bar is complete: no tick of the period is left
-   PrintFormat("EmaRsiAtr: level retries %d, rejected orders %d", g_level_retries, g_rejected_orders);
+   PrintFormat("EmaRsiAtr: level retries %d, delayed entries %d, lost entries %d",
+               g_level_retries, g_delayed_entries, g_lost_entries);
    return 0;
   }
 
@@ -99,16 +103,29 @@ void OnTick()
       if(InpExport)
          ExportNewBar(first_bar);
       g_bar = now;
+      if(g_entry_way != 0)
+         g_lost_entries++;
+      g_entry_way = 0;
       // g_held, not ticket: a position that was open at the last close blocks the signal even if
       // the first tick of this bar has just closed it. The bar before the period gives no signal.
       if(!first_bar && !g_held && ticket == 0)
-         TryEnter();
+        {
+         ReadSignal();
+         if(g_entry_way != 0 && !Enter())
+           {
+            g_delayed_entries++;
+            PrintFormat("Entry not accepted at the open, will be repeated during this bar");
+           }
+        }
      }
+   else
+      if(g_entry_way != 0)
+         Enter();     // the trade session can open some minutes after the first quote
    g_held = (FindPosition() != 0);
   }
 
 //+------------------------------------------------------------------+
-void TryEnter()
+void ReadSignal()
   {
    double fast[2], slow[2], rsi[1], atr[1];   // index 1 is the newest closed bar
    if(CopyBuffer(g_fast, 0, 1, 2, fast) != 2 || CopyBuffer(g_slow, 0, 1, 2, slow) != 2 ||
@@ -119,12 +136,17 @@ void TryEnter()
      }
    bool buy  = fast[0] <= slow[0] && fast[1] > slow[1] && rsi[0] > InpRsiLevel;
    bool sell = fast[0] >= slow[0] && fast[1] < slow[1] && rsi[0] < InpRsiLevel;
-   if(!buy && !sell)
-      return;
+   g_entry_way = buy ? 1 : sell ? -1 : 0;
+   g_entry_atr = atr[0];
+  }
 
+//+------------------------------------------------------------------+
+bool Enter()
+  {
    MqlTick tick;
    if(!SymbolInfoTick(_Symbol, tick))
-      return;
+      return false;
+   bool buy = g_entry_way > 0;
    MqlTradeRequest request = {};
    MqlTradeResult  result  = {};
    request.action       = TRADE_ACTION_DEAL;
@@ -135,16 +157,14 @@ void TryEnter()
    request.price        = buy ? tick.ask : tick.bid;
    request.type_filling = Filling();
    if(!OrderSend(request, result) || result.retcode != TRADE_RETCODE_DONE)
-     {
-      g_rejected_orders++;
-      PrintFormat("Order rejected, retcode %u", result.retcode);
-      return;
-     }
-   g_stop_distance   = InpStopAtr * atr[0];
-   g_target_distance = InpTargetAtr * atr[0];
+      return false;
+   g_entry_way       = 0;
+   g_stop_distance   = InpStopAtr * g_entry_atr;
+   g_target_distance = InpTargetAtr * g_entry_atr;
    ulong ticket = FindPosition();
    if(ticket != 0)
       SetLevels(ticket);
+   return true;
   }
 
 //+------------------------------------------------------------------+
@@ -289,8 +309,24 @@ void WriteContract()
       Put(file, "first_ask", tick.ask);
       Put(file, "margin_at_first_ask", margin);
      }
+   string days[7] = {"sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"};
+   for(int day = 0; day < 7; day++)
+     {
+      datetime from, to;
+      for(uint i = 0; SymbolInfoSessionQuote(_Symbol, (ENUM_DAY_OF_WEEK)day, i, from, to); i++)
+         PutSession(file, "quote_session_" + days[day], from, to);
+      for(uint i = 0; SymbolInfoSessionTrade(_Symbol, (ENUM_DAY_OF_WEEK)day, i, from, to); i++)
+         PutSession(file, "trade_session_" + days[day], from, to);
+     }
    Put(file, "terminal_build", (double)TerminalInfoInteger(TERMINAL_BUILD));
    FileClose(file);
+  }
+
+//+------------------------------------------------------------------+
+void PutSession(const int file, const string key, const datetime from, const datetime to)
+  {
+   int a = (int)((long)from / 60), b = (int)((long)to / 60);
+   FileWriteString(file, StringFormat("%s,%02d:%02d-%02d:%02d\n", key, a / 60, a % 60, b / 60, b % 60));
   }
 
 //+------------------------------------------------------------------+

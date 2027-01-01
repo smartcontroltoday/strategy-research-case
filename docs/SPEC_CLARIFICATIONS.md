@@ -59,3 +59,18 @@ dated and committed before any run that it affects. Nothing in this file changes
     training net profit. The specified parameters over the same test months are the benchmark.
 18. Monte Carlo: 10,000 samples with a fixed seed; trades drawn with replacement (spread of net profit, probability of
     profit factor below 1.15) and trades shuffled (spread of drawdown, on closed-trade equity).
+
+## 2027-01-01, after the first development run, before the second
+
+19. The first development run (EA at commit "Add the EA, the tester runner and the holdout lock") rejected 8 of its entry
+    orders with "market closed" (retcode 10018). All 8 were at the first tick of the trading day: the broker's trade
+    session opens a few minutes after its first quote. The EA gave up after one attempt, so a valid signal produced no
+    trade. The specification asks for an entry at the open of bar t+1. Reading: the entry is made at the first moment
+    of bar t+1 at which the broker accepts an order; if there is none in that bar, the signal is lost. The EA now
+    repeats the order on following ticks of the same bar. The stop distance still uses ATR[t].
+
+    This was decided after seeing a development result, which is why that result is kept here: 236 trades, net profit
+    4,203.38 USD, profit factor 1.15, relative equity drawdown 29.29 %. The reason for the change is the rejected
+    orders, not the result; the effect on the result was not known when this was written.
+20. Python enters at the bar's open price in these cases, because H1 bars do not show when the session opens. The
+    price difference is reported as a reconciliation category.
