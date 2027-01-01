@@ -1,0 +1,42 @@
+[project]
+name = "strategy-research-case"
+version = "0.1.0"
+description = "One textbook strategy, two engines (MetaTrader 5 and Python), criteria written first, holdout opened once"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SmartControl" }]
+requires-python = ">=3.12"
+dependencies = ["honest-backtester", "matplotlib>=3.10", "numpy>=2"]
+
+[project.scripts]
+ema-case = "ema_case.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ema_case"
+
+[tool.uv.sources]
+honest-backtester = { path = "vendor/honest_backtester-0.1.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = ["hypothesis", "mypy", "pytest", "ruff"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "C4", "PT", "DTZ", "RET"]
+
+[tool.mypy]
+strict = true
+packages = ["ema_case"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
