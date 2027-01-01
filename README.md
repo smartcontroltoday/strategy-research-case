@@ -51,7 +51,7 @@ written by `uv run ema-case all`.
 Needs [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <this repository> strategy-research-case
+git clone https://github.com/smartcontroltoday/strategy-research-case.git
 cd strategy-research-case
 uv run ema-case demo   # Python engine on a small synthetic data set
 uv run ema-case all    # regenerate every chart and table of the report
