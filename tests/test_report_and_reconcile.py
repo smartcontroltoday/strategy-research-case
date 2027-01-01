@@ -14,21 +14,8 @@ from ema_case.pipeline import REPORT_NAME, journal_facts, publish_report, read_p
 from ema_case.reconcile import reconcile
 
 T = datetime(2025, 1, 6, 9)  # noqa: DTZ001
-HEAD = [
-    "Time",
-    "Deal",
-    "Symbol",
-    "Type",
-    "Direction",
-    "Volume",
-    "Price",
-    "Order",
-    "Commission",
-    "Swap",
-    "Profit",
-    "Balance",
-    "Comment",
-]
+HEAD = ["Time", "Deal", "Symbol", "Type", "Direction", "Volume", "Price",
+        "Order", "Commission", "Swap", "Profit", "Balance", "Comment"]  # fmt: skip
 
 
 def html(deals: list[list[str]], width: int = 13) -> bytes:
@@ -172,3 +159,8 @@ def test_journal_facts(tmp_path: Path) -> None:
 
 def test_money_is_decimal() -> None:
     assert isinstance(position().net, Decimal)
+
+
+def test_side_is_part_of_the_match() -> None:
+    assert reconcile([position(side="sell")], [python(side="sell")]).match_rate == 1
+    assert reconcile([position(side="sell")], [python(side="buy")]).match_rate == 0

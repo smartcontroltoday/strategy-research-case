@@ -1,0 +1,120 @@
+{
+ "period": "development",
+ "server_start": "2024-01-01 00:00:00",
+ "server_end_exclusive": "2026-07-01 00:00:00",
+ "first_bar": "2024-01-02 01:00:00",
+ "last_bar": "2026-06-30 23:00:00",
+ "bars": 14736,
+ "warmup_bars": 5875,
+ "data_fingerprint": "a791ae2e4f005a481c98ed80a279b0c0380fd708d581104805f4cc2f19b3823f",
+ "quality_errors": 0,
+ "repaired_spreads": [
+  {
+   "server_time": "2023-01-25 10:00:00",
+   "points": 0
+  },
+  {
+   "server_time": "2023-01-25 11:00:00",
+   "points": 0
+  },
+  {
+   "server_time": "2025-08-11 17:00:00",
+   "points": -334610
+  },
+  {
+   "server_time": "2025-08-11 18:00:00",
+   "points": -335116
+  }
+ ],
+ "python": {
+  "net": "3324.6400",
+  "profit_factor": "1.115703",
+  "drawdown": "0.308897",
+  "trades": 242,
+  "ambiguous_bars": 1
+ },
+ "indicators": {
+  "bars": 20611,
+  "largest_difference": {
+   "ema_fast": 0.0,
+   "ema_slow": 0.0,
+   "rsi": 0.0,
+   "atr": 0.0
+  },
+  "compared": {
+   "ema_fast": 20611,
+   "ema_slow": 20611,
+   "rsi": 20597,
+   "atr": 20598
+  },
+  "bit_identical": {
+   "ema_fast": 20611,
+   "ema_slow": 20611,
+   "rsi": 20597,
+   "atr": 20598
+  },
+  "one_sided": {
+   "ema_fast": 0,
+   "ema_slow": 0,
+   "rsi": 0,
+   "atr": 0
+  }
+ },
+ "contract": {
+  "symbol": "XAUUSD",
+  "digits": "2",
+  "contract_size": "100",
+  "tick_size": "0.01",
+  "tick_value": "1",
+  "volume_min": "0.01",
+  "volume_step": "0.01",
+  "stops_level_points": "100",
+  "freeze_level_points": "0",
+  "spread_floating": "1",
+  "swap_mode": "SYMBOL_SWAP_MODE_POINTS",
+  "swap_long": "-50.60069059",
+  "swap_short": "10.28863312",
+  "swap_triple_day": "WEDNESDAY",
+  "swap_sunday": "0",
+  "swap_monday": "1",
+  "swap_tuesday": "1",
+  "swap_wednesday": "3",
+  "swap_thursday": "1",
+  "swap_friday": "1",
+  "swap_saturday": "0",
+  "calc_mode": "SYMBOL_CALC_MODE_FOREX",
+  "execution_mode": "SYMBOL_TRADE_EXECUTION_INSTANT",
+  "filling_modes": "1",
+  "leverage": "100",
+  "first_ask": "2065.64",
+  "margin_at_first_ask": "206.56",
+  "quote_session_monday": "00:00-24:00",
+  "trade_session_monday": "01:05-23:59",
+  "quote_session_tuesday": "00:00-24:00",
+  "trade_session_tuesday": "01:05-23:59",
+  "quote_session_wednesday": "00:00-24:00",
+  "trade_session_wednesday": "01:05-23:59",
+  "quote_session_thursday": "00:00-24:00",
+  "trade_session_thursday": "01:05-23:59",
+  "quote_session_friday": "00:00-23:59",
+  "trade_session_friday": "01:05-23:59",
+  "terminal_build": "6230"
+ },
+ "tester": {
+  "data": [
+   "XAUUSD,H1: history begins from 2023.01.03 01:00",
+   "XAUUSD,H1 (ForexClub-MT5 Demo Server): generating based on real ticks",
+   "XAUUSD : 2024.03.27 23:59 - real ticks absent for 1 minutes out of 1364 total minute bars within a day",
+   "XAUUSD : 2024.03.27 23:59 - real ticks discarded for 1309 minutes out of 1364 total minute bars within a day",
+   "XAUUSD : 2025.11.11 23:59 - real ticks absent for 189 minutes out of 1375 total minute bars within a day",
+   "XAUUSD : real ticks begin from 2024.01.02 00:00:00",
+   "XAUUSD : 2024.01.01 00:00 - 2026.07.01 00:00  real ticks absent for 190 minutes of 881282 total minute bars, every tick generation used",
+   "XAUUSD : 2024.01.01 00:00 - 2026.07.01 00:00  real ticks discarded for 1309 minutes of 881282 total minute bars, every tick generation used"
+  ],
+  "ea": {
+   "level_retries": 0,
+   "delayed_entries": 8,
+   "lost_entries": 0
+  }
+ }
+}

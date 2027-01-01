@@ -112,3 +112,16 @@ def test_sample_file_is_used_unchanged() -> None:
     data = load_market(Path(__file__).parents[1] / "data" / "sample")
     assert data.server[0] == datetime(2023, 12, 1, 1)  # noqa: DTZ001
     assert len(data.bars) == 1500
+
+
+def test_rsi_level_filters_crosses() -> None:
+    bars = generate_bars(3000, seed=4)
+    unfiltered = quick_signals(bars, Params(rsi_level=-1), SIZE)  # every upward cross, no downward one
+    strict = quick_signals(bars, Params(rsi_level=55), SIZE)
+    strategy, expected = EmaRsiAtr(Params(rsi_level=-1), SIZE), []
+    for index, bar in enumerate(bars):
+        strategy.update(bar)
+        if unfiltered[index] and strategy.rsi.value is not None and strategy.rsi.value > 55:
+            expected.append(index)
+    assert [i for i, a in enumerate(strict) if a > 0] == expected
+    assert 0 < len(expected) < sum(a > 0 for a in unfiltered)

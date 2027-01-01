@@ -154,6 +154,7 @@ def indicator_check(data: MarketData, params: Params | None = None) -> dict[str,
     worst = dict.fromkeys(names, 0.0)
     missing = dict.fromkeys(names, 0)
     exact = dict.fromkeys(names, 0)
+    compared = dict.fromkeys(names, 0)
     for bar, expected in zip(data.bars, data.indicators, strict=True):
         strategy.update(bar)
         ours = (strategy.fast.value, strategy.slow.value, strategy.rsi.value, strategy.atr.value)
@@ -163,4 +164,11 @@ def indicator_check(data: MarketData, params: Params | None = None) -> dict[str,
             else:
                 worst[name] = max(worst[name], abs(a - b))
                 exact[name] += a == b
-    return {"bars": len(data.bars), "largest_difference": worst, "bit_identical": exact, "one_sided": missing}
+                compared[name] += 1
+    return {
+        "bars": len(data.bars),
+        "largest_difference": worst,
+        "compared": compared,
+        "bit_identical": exact,
+        "one_sided": missing,
+    }

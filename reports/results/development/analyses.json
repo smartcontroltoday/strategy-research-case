@@ -1,0 +1,776 @@
+{
+ "costs": {
+  "grid": [
+   {
+    "spread": "0",
+    "slippage": "0",
+    "net": "3331.1100",
+    "profit_factor": "1.115943",
+    "drawdown": "0.308593",
+    "trades": 242
+   },
+   {
+    "spread": "0",
+    "slippage": "0.10",
+    "net": "3165.0100",
+    "profit_factor": "1.109533",
+    "drawdown": "0.312491",
+    "trades": 242
+   },
+   {
+    "spread": "0",
+    "slippage": "0.20",
+    "net": "2952.3200",
+    "profit_factor": "1.101090",
+    "drawdown": "0.317354",
+    "trades": 244
+   },
+   {
+    "spread": "0",
+    "slippage": "0.50",
+    "net": "2115.6400",
+    "profit_factor": "1.071188",
+    "drawdown": "0.330694",
+    "trades": 244
+   },
+   {
+    "spread": "1",
+    "slippage": "0",
+    "net": "3324.6400",
+    "profit_factor": "1.115703",
+    "drawdown": "0.308897",
+    "trades": 242
+   },
+   {
+    "spread": "1",
+    "slippage": "0.10",
+    "net": "3255.5900",
+    "profit_factor": "1.112651",
+    "drawdown": "0.305051",
+    "trades": 244
+   },
+   {
+    "spread": "1",
+    "slippage": "0.20",
+    "net": "2618.9400",
+    "profit_factor": "1.089640",
+    "drawdown": "0.318022",
+    "trades": 244
+   },
+   {
+    "spread": "1",
+    "slippage": "0.50",
+    "net": "2274.7600",
+    "profit_factor": "1.076950",
+    "drawdown": "0.327422",
+    "trades": 243
+   },
+   {
+    "spread": "1.5",
+    "slippage": "0",
+    "net": "3460.93000",
+    "profit_factor": "1.121026",
+    "drawdown": "0.300588",
+    "trades": 242
+   },
+   {
+    "spread": "1.5",
+    "slippage": "0.10",
+    "net": "2773.12000",
+    "profit_factor": "1.095423",
+    "drawdown": "0.314236",
+    "trades": 244
+   },
+   {
+    "spread": "1.5",
+    "slippage": "0.20",
+    "net": "2615.04000",
+    "profit_factor": "1.089500",
+    "drawdown": "0.318148",
+    "trades": 244
+   },
+   {
+    "spread": "1.5",
+    "slippage": "0.50",
+    "net": "2270.51000",
+    "profit_factor": "1.076800",
+    "drawdown": "0.327560",
+    "trades": 243
+   },
+   {
+    "spread": "2",
+    "slippage": "0",
+    "net": "2940.5700",
+    "profit_factor": "1.101772",
+    "drawdown": "0.310241",
+    "trades": 244
+   },
+   {
+    "spread": "2",
+    "slippage": "0.10",
+    "net": "2769.7700",
+    "profit_factor": "1.095301",
+    "drawdown": "0.314329",
+    "trades": 244
+   },
+   {
+    "spread": "2",
+    "slippage": "0.20",
+    "net": "2611.8400",
+    "profit_factor": "1.089385",
+    "drawdown": "0.318240",
+    "trades": 244
+   },
+   {
+    "spread": "2",
+    "slippage": "0.50",
+    "net": "2126.9600",
+    "profit_factor": "1.071818",
+    "drawdown": "0.330608",
+    "trades": 243
+   },
+   {
+    "spread": "3",
+    "slippage": "0",
+    "net": "2932.8700",
+    "profit_factor": "1.101488",
+    "drawdown": "0.310464",
+    "trades": 244
+   },
+   {
+    "spread": "3",
+    "slippage": "0.10",
+    "net": "2774.8400",
+    "profit_factor": "1.095501",
+    "drawdown": "0.314307",
+    "trades": 244
+   },
+   {
+    "spread": "3",
+    "slippage": "0.20",
+    "net": "2605.0400",
+    "profit_factor": "1.089139",
+    "drawdown": "0.318452",
+    "trades": 244
+   },
+   {
+    "spread": "3",
+    "slippage": "0.50",
+    "net": "1148.1600",
+    "profit_factor": "1.038284",
+    "drawdown": "0.352868",
+    "trades": 244
+   }
+  ],
+  "commission": [
+   {
+    "commission": "0",
+    "net": "3324.6400",
+    "profit_factor": "1.115703",
+    "drawdown": "0.308897",
+    "trades": 242
+   },
+   {
+    "commission": "3.5",
+    "net": "3155.2400",
+    "profit_factor": "1.109373",
+    "drawdown": "0.312683",
+    "trades": 242
+   },
+   {
+    "commission": "7",
+    "net": "2985.8400",
+    "profit_factor": "1.103093",
+    "drawdown": "0.316535",
+    "trades": 242
+   }
+  ],
+  "no_swap": {
+   "net": "3664.1000",
+   "profit_factor": "1.128304",
+   "drawdown": "0.301830",
+   "trades": 242
+  },
+  "first_tick_spread": {
+   "net": "3323.5400",
+   "profit_factor": "1.115663",
+   "drawdown": "0.308906",
+   "trades": 242
+  }
+ },
+ "heatmaps": {
+  "ema": [
+   {
+    "fast": 10,
+    "slow": 40,
+    "net": "-2406.7900",
+    "profit_factor": "0.944293",
+    "drawdown": "0.584075",
+    "trades": 350
+   },
+   {
+    "fast": 10,
+    "slow": 50,
+    "net": "-4362.3900",
+    "profit_factor": "0.892805",
+    "drawdown": "0.597897",
+    "trades": 322
+   },
+   {
+    "fast": 10,
+    "slow": 60,
+    "net": "-3467.2700",
+    "profit_factor": "0.911824",
+    "drawdown": "0.682316",
+    "trades": 306
+   },
+   {
+    "fast": 10,
+    "slow": 80,
+    "net": "1547.9300",
+    "profit_factor": "1.049334",
+    "drawdown": "0.356719",
+    "trades": 249
+   },
+   {
+    "fast": 10,
+    "slow": 100,
+    "net": "3981.9300",
+    "profit_factor": "1.150981",
+    "drawdown": "0.297601",
+    "trades": 232
+   },
+   {
+    "fast": 15,
+    "slow": 40,
+    "net": "567.8000",
+    "profit_factor": "1.014930",
+    "drawdown": "0.493714",
+    "trades": 297
+   },
+   {
+    "fast": 15,
+    "slow": 50,
+    "net": "2959.0400",
+    "profit_factor": "1.089551",
+    "drawdown": "0.392927",
+    "trades": 270
+   },
+   {
+    "fast": 15,
+    "slow": 60,
+    "net": "-1253.8200",
+    "profit_factor": "0.962512",
+    "drawdown": "0.573369",
+    "trades": 254
+   },
+   {
+    "fast": 15,
+    "slow": 80,
+    "net": "1775.2500",
+    "profit_factor": "1.065246",
+    "drawdown": "0.364268",
+    "trades": 230
+   },
+   {
+    "fast": 15,
+    "slow": 100,
+    "net": "3913.1300",
+    "profit_factor": "1.177533",
+    "drawdown": "0.292575",
+    "trades": 188
+   },
+   {
+    "fast": 20,
+    "slow": 40,
+    "net": "2468.1500",
+    "profit_factor": "1.074883",
+    "drawdown": "0.407049",
+    "trades": 269
+   },
+   {
+    "fast": 20,
+    "slow": 50,
+    "net": "3324.6400",
+    "profit_factor": "1.115703",
+    "drawdown": "0.308897",
+    "trades": 242
+   },
+   {
+    "fast": 20,
+    "slow": 60,
+    "net": "7025.2200",
+    "profit_factor": "1.266370",
+    "drawdown": "0.345406",
+    "trades": 223
+   },
+   {
+    "fast": 20,
+    "slow": 80,
+    "net": "6324.6800",
+    "profit_factor": "1.308221",
+    "drawdown": "0.259736",
+    "trades": 189
+   },
+   {
+    "fast": 20,
+    "slow": 100,
+    "net": "1218.3800",
+    "profit_factor": "1.061478",
+    "drawdown": "0.350740",
+    "trades": 164
+   },
+   {
+    "fast": 25,
+    "slow": 40,
+    "net": "5394.4000",
+    "profit_factor": "1.191238",
+    "drawdown": "0.301957",
+    "trades": 243
+   },
+   {
+    "fast": 25,
+    "slow": 50,
+    "net": "6358.8100",
+    "profit_factor": "1.231866",
+    "drawdown": "0.312098",
+    "trades": 237
+   },
+   {
+    "fast": 25,
+    "slow": 60,
+    "net": "7363.1100",
+    "profit_factor": "1.300702",
+    "drawdown": "0.233173",
+    "trades": 210
+   },
+   {
+    "fast": 25,
+    "slow": 80,
+    "net": "5036.9500",
+    "profit_factor": "1.270256",
+    "drawdown": "0.266625",
+    "trades": 166
+   },
+   {
+    "fast": 25,
+    "slow": 100,
+    "net": "-1576.6700",
+    "profit_factor": "0.916480",
+    "drawdown": "0.455264",
+    "trades": 149
+   },
+   {
+    "fast": 30,
+    "slow": 40,
+    "net": "1697.5700",
+    "profit_factor": "1.058621",
+    "drawdown": "0.391277",
+    "trades": 239
+   },
+   {
+    "fast": 30,
+    "slow": 50,
+    "net": "7096.9200",
+    "profit_factor": "1.278883",
+    "drawdown": "0.235754",
+    "trades": 212
+   },
+   {
+    "fast": 30,
+    "slow": 60,
+    "net": "8044.6100",
+    "profit_factor": "1.394191",
+    "drawdown": "0.232441",
+    "trades": 181
+   },
+   {
+    "fast": 30,
+    "slow": 80,
+    "net": "222.4800",
+    "profit_factor": "1.012360",
+    "drawdown": "0.393821",
+    "trades": 148
+   },
+   {
+    "fast": 30,
+    "slow": 100,
+    "net": "4001.4700",
+    "profit_factor": "1.276594",
+    "drawdown": "0.293434",
+    "trades": 134
+   }
+  ],
+  "exits": [
+   {
+    "stop": 1.0,
+    "target": 1.5,
+    "net": "-1905.6200",
+    "profit_factor": "0.906569",
+    "drawdown": "0.366085",
+    "trades": 265
+   },
+   {
+    "stop": 1.0,
+    "target": 2.0,
+    "net": "1557.7700",
+    "profit_factor": "1.073533",
+    "drawdown": "0.289423",
+    "trades": 265
+   },
+   {
+    "stop": 1.0,
+    "target": 3.0,
+    "net": "3931.1800",
+    "profit_factor": "1.173075",
+    "drawdown": "0.308878",
+    "trades": 260
+   },
+   {
+    "stop": 1.0,
+    "target": 4.0,
+    "net": "8813.3500",
+    "profit_factor": "1.380358",
+    "drawdown": "0.276687",
+    "trades": 255
+   },
+   {
+    "stop": 1.0,
+    "target": 5.0,
+    "net": "3846.8400",
+    "profit_factor": "1.156270",
+    "drawdown": "0.423786",
+    "trades": 245
+   },
+   {
+    "stop": 1.5,
+    "target": 1.5,
+    "net": "-2078.7500",
+    "profit_factor": "0.915704",
+    "drawdown": "0.464959",
+    "trades": 254
+   },
+   {
+    "stop": 1.5,
+    "target": 2.0,
+    "net": "17.6300",
+    "profit_factor": "1.000655",
+    "drawdown": "0.404090",
+    "trades": 253
+   },
+   {
+    "stop": 1.5,
+    "target": 3.0,
+    "net": "3324.6400",
+    "profit_factor": "1.115703",
+    "drawdown": "0.308897",
+    "trades": 242
+   },
+   {
+    "stop": 1.5,
+    "target": 4.0,
+    "net": "5212.7500",
+    "profit_factor": "1.170246",
+    "drawdown": "0.341070",
+    "trades": 236
+   },
+   {
+    "stop": 1.5,
+    "target": 5.0,
+    "net": "736.3800",
+    "profit_factor": "1.022621",
+    "drawdown": "0.466168",
+    "trades": 224
+   },
+   {
+    "stop": 2.0,
+    "target": 1.5,
+    "net": "-3146.0400",
+    "profit_factor": "0.884028",
+    "drawdown": "0.475574",
+    "trades": 236
+   },
+   {
+    "stop": 2.0,
+    "target": 2.0,
+    "net": "-224.0000",
+    "profit_factor": "0.992386",
+    "drawdown": "0.413692",
+    "trades": 233
+   },
+   {
+    "stop": 2.0,
+    "target": 3.0,
+    "net": "2121.8000",
+    "profit_factor": "1.065560",
+    "drawdown": "0.361408",
+    "trades": 217
+   },
+   {
+    "stop": 2.0,
+    "target": 4.0,
+    "net": "2291.7200",
+    "profit_factor": "1.066423",
+    "drawdown": "0.430679",
+    "trades": 205
+   },
+   {
+    "stop": 2.0,
+    "target": 5.0,
+    "net": "-1224.8400",
+    "profit_factor": "0.965846",
+    "drawdown": "0.516025",
+    "trades": 190
+   },
+   {
+    "stop": 2.5,
+    "target": 1.5,
+    "net": "-2184.7200",
+    "profit_factor": "0.922197",
+    "drawdown": "0.491703",
+    "trades": 226
+   },
+   {
+    "stop": 2.5,
+    "target": 2.0,
+    "net": "-958.5600",
+    "profit_factor": "0.969321",
+    "drawdown": "0.542249",
+    "trades": 217
+   },
+   {
+    "stop": 2.5,
+    "target": 3.0,
+    "net": "1176.3000",
+    "profit_factor": "1.033805",
+    "drawdown": "0.466283",
+    "trades": 198
+   },
+   {
+    "stop": 2.5,
+    "target": 4.0,
+    "net": "1112.4200",
+    "profit_factor": "1.029587",
+    "drawdown": "0.540854",
+    "trades": 184
+   },
+   {
+    "stop": 2.5,
+    "target": 5.0,
+    "net": "-905.4400",
+    "profit_factor": "0.976143",
+    "drawdown": "0.591380",
+    "trades": 166
+   },
+   {
+    "stop": 3.0,
+    "target": 1.5,
+    "net": "1257.4000",
+    "profit_factor": "1.048313",
+    "drawdown": "0.332867",
+    "trades": 213
+   },
+   {
+    "stop": 3.0,
+    "target": 2.0,
+    "net": "1885.7300",
+    "profit_factor": "1.064491",
+    "drawdown": "0.420953",
+    "trades": 198
+   },
+   {
+    "stop": 3.0,
+    "target": 3.0,
+    "net": "2244.6600",
+    "profit_factor": "1.066767",
+    "drawdown": "0.418910",
+    "trades": 177
+   },
+   {
+    "stop": 3.0,
+    "target": 4.0,
+    "net": "2135.8100",
+    "profit_factor": "1.058074",
+    "drawdown": "0.504881",
+    "trades": 163
+   },
+   {
+    "stop": 3.0,
+    "target": 5.0,
+    "net": "3243.9600",
+    "profit_factor": "1.089024",
+    "drawdown": "0.468721",
+    "trades": 145
+   }
+  ]
+ },
+ "walk_forward": [
+  {
+   "train": "2024-01-01",
+   "test": "2025-01-01",
+   "test_end": "2025-04-01",
+   "fast": 30,
+   "slow": 100,
+   "train_net": "667.4700",
+   "test_net": "-899.1100",
+   "test_trades": 14,
+   "specified_net": "-689.8400",
+   "specified_trades": 22
+  },
+  {
+   "train": "2024-04-01",
+   "test": "2025-04-01",
+   "test_end": "2025-07-01",
+   "fast": 20,
+   "slow": 60,
+   "train_net": "501.7000",
+   "test_net": "2533.9900",
+   "test_trades": 18,
+   "specified_net": "898.0200",
+   "specified_trades": 19
+  },
+  {
+   "train": "2024-07-01",
+   "test": "2025-07-01",
+   "test_end": "2025-10-01",
+   "fast": 20,
+   "slow": 60,
+   "train_net": "3103.5300",
+   "test_net": "408.6100",
+   "test_trades": 17,
+   "specified_net": "16.7400",
+   "specified_trades": 26
+  },
+  {
+   "train": "2024-10-01",
+   "test": "2025-10-01",
+   "test_end": "2026-01-01",
+   "fast": 25,
+   "slow": 50,
+   "train_net": "2835.3700",
+   "test_net": "618.2700",
+   "test_trades": 19,
+   "specified_net": "-133.8800",
+   "specified_trades": 24
+  },
+  {
+   "train": "2025-01-01",
+   "test": "2026-01-01",
+   "test_end": "2026-04-01",
+   "fast": 20,
+   "slow": 60,
+   "train_net": "4412.9700",
+   "test_net": "2810.5200",
+   "test_trades": 19,
+   "specified_net": "5338.7100",
+   "specified_trades": 17
+  },
+  {
+   "train": "2025-04-01",
+   "test": "2026-04-01",
+   "test_end": "2026-07-01",
+   "fast": 25,
+   "slow": 40,
+   "train_net": "8983.8600",
+   "test_net": "-2068.8100",
+   "test_trades": 31,
+   "specified_net": "-1620.4600",
+   "specified_trades": 34
+  }
+ ],
+ "server_time": {
+  "US winter, EU winter": {
+   "days": 313,
+   "asian_peak_server_hour": 3,
+   "implied_utc_offset": 2,
+   "volume_by_server_hour": [
+    0,
+    3717,
+    5282,
+    9427,
+    7645,
+    6330,
+    4759,
+    6538,
+    7351,
+    7335,
+    8502,
+    7762,
+    6887,
+    6766,
+    7792,
+    12841,
+    14419,
+    14500,
+    11657,
+    9493,
+    8576,
+    7264,
+    7179,
+    2948
+   ]
+  },
+  "US summer, EU winter": {
+   "days": 69,
+   "asian_peak_server_hour": 4,
+   "implied_utc_offset": 3,
+   "volume_by_server_hour": [
+    0,
+    4140,
+    4425,
+    6452,
+    9653,
+    7784,
+    6209,
+    4512,
+    6896,
+    8296,
+    8307,
+    9489,
+    8554,
+    8343,
+    8330,
+    11924,
+    15511,
+    15564,
+    13188,
+    11011,
+    9873,
+    9214,
+    8986,
+    4292
+   ]
+  },
+  "US summer, EU summer": {
+   "days": 519,
+   "asian_peak_server_hour": 4,
+   "implied_utc_offset": 3,
+   "volume_by_server_hour": [
+    0,
+    2719,
+    3151,
+    5641,
+    8691,
+    6629,
+    5255,
+    3983,
+    6021,
+    7797,
+    7508,
+    6958,
+    6212,
+    5923,
+    6713,
+    10408,
+    13507,
+    13460,
+    10415,
+    8166,
+    7292,
+    6184,
+    5977,
+    2853
+   ]
+  }
+ }
+}

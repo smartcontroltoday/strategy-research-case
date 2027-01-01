@@ -1,0 +1,2 @@
+*.htm -text
+vendor/*.whl binary

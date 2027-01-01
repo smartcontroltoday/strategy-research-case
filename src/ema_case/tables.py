@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 from ema_case import analysis
+from ema_case.execution import Position
 from ema_case.pipeline import Section
 from ema_case.reconcile import CATEGORIES, Reconciliation, reconcile
-from ema_case.verdict import MAX_DRAWDOWN, MIN_PROFIT_FACTOR, MIN_TRADES, Result, Verdict, judge
+from ema_case.verdict import MAX_DRAWDOWN, MIN_PROFIT_FACTOR, MIN_TRADES, Result, Verdict, judge, profit_factor
 
 
 def table(header: Sequence[str], rows: Iterable[Sequence[object]], left: int = 1) -> str:
@@ -104,6 +105,25 @@ def category_table(r: Reconciliation) -> str:
     )
 
 
+def year_table(section: Section) -> str:
+    """Trades and net profit by year of entry and by side."""
+    both = (section.report.positions, section.python)
+    groups: list[tuple[str, Callable[[Position], bool]]] = [
+        (str(year), lambda p, year=year: p.entry_time.year == year)  # type: ignore[misc]
+        for year in sorted({p.entry_time.year for p in section.report.positions})
+    ]
+    groups += [("Long", lambda p: p.side == "buy"), ("Short", lambda p: p.side == "sell")]
+    rows = []
+    for name, belongs in groups:
+        cells: list[str] = []
+        for positions in both:
+            chosen = [p for p in positions if belongs(p)]
+            net = sum((p.net for p in chosen), Decimal(0))
+            cells += [str(len(chosen)), money(net), ratio(profit_factor(chosen))]
+        rows.append((name, *cells))
+    return table(("", "MT5 trades", "MT5 net, USD", "MT5 PF", "Python trades", "Python net, USD", "Python PF"), rows)
+
+
 def source_table(r: Reconciliation) -> str:
     return table(("Source", "Python minus MT5, USD"), [(k, money(v)) for k, v in r.by_source().items()])
 
@@ -180,9 +200,9 @@ def data_notes(section: Section) -> str:
 def indicator_table(section: Section) -> str:
     check = section.summary["indicators"]
     return table(
-        ("Indicator", "Bars compared", "Bit-identical", "Largest difference", "Defined in one engine only"),
+        ("Indicator", "Values compared", "Bit-identical", "Largest difference", "Defined in one engine only"),
         [
-            (name, check["bars"], exact, f"{check['largest_difference'][name]:.1e}", check["one_sided"][name])
+            (name, check["compared"][name], exact, f"{check['largest_difference'][name]:.1e}", check["one_sided"][name])
             for name, exact in check["bit_identical"].items()
         ],
     )
@@ -271,12 +291,12 @@ def verdict_table(pair: tuple[Result, Result]) -> tuple[str, Verdict]:
     def cell(text: str, passed: bool) -> str:
         return f"{text} ({'pass' if passed else 'FAIL'})"
 
-    marks = [r.checks() for r in pair]
+    both = [(r, r.checks()) for r in pair]
     rows = [
-        (f"Profit factor >= {MIN_PROFIT_FACTOR}", *(cell(ratio(r.factor), m[0]) for r, m in zip(pair, marks, strict=True))),
+        (f"Profit factor >= {MIN_PROFIT_FACTOR}", *(cell(ratio(r.factor), m[0]) for r, m in both)),
         (f"Maximum equity drawdown <= {MAX_DRAWDOWN * 100:.0f} %",
-         *(cell(percent(r.drawdown), m[1]) for r, m in zip(pair, marks, strict=True))),
-        (f"At least {MIN_TRADES} trades", *(cell(str(r.trades), m[2]) for r, m in zip(pair, marks, strict=True))),
+         *(cell(percent(r.drawdown), m[1]) for r, m in both)),
+        (f"At least {MIN_TRADES} trades", *(cell(str(r.trades), m[2]) for r, m in both)),
     ]  # fmt: skip
     text = table(("Criterion", "MT5", "Python"), rows)
     text += f"\n\n**Verdict: {'PASS' if verdict.passed else 'FAIL'}.**"
@@ -298,6 +318,7 @@ def development_blocks(section: Section) -> dict[str, str]:
     r = reconciliation(section)
     blocks = {
         "development-results": result_table(section),
+        "by-year": year_table(section),
         "match": match_table(r),
         "categories": category_table(r),
         "sources": source_table(r),

@@ -144,7 +144,7 @@ def _command() -> str:
 
 def main(arguments: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ema-case", description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path.cwd(), help="repository folder")
+    parser.add_argument("--root", type=Path, default=Path(), help="repository folder")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("all", help="regenerate every chart and table")
     commands.add_parser("demo", help="run the Python side on the synthetic sample")
