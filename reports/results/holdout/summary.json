@@ -1,0 +1,98 @@
+{
+ "period": "holdout",
+ "server_start": "2026-07-01 00:00:00",
+ "server_end_exclusive": "2027-01-01 00:00:00",
+ "first_bar": "2026-07-01 01:00:00",
+ "last_bar": "2026-12-31 23:00:00",
+ "bars": 2998,
+ "warmup_bars": 8821,
+ "data_fingerprint": "07cc260ab2acaa57b3d8855f9755501fef12d88433bda90c534e40723929ddac",
+ "quality_errors": 0,
+ "repaired_spreads": [],
+ "python": {
+  "net": "559.2000",
+  "profit_factor": "1.058007",
+  "drawdown": "0.295133",
+  "trades": 59,
+  "ambiguous_bars": 0
+ },
+ "indicators": {
+  "bars": 11819,
+  "largest_difference": {
+   "ema_fast": 0.0,
+   "ema_slow": 0.0,
+   "rsi": 0.0,
+   "atr": 0.0
+  },
+  "compared": {
+   "ema_fast": 11819,
+   "ema_slow": 11819,
+   "rsi": 11805,
+   "atr": 11806
+  },
+  "bit_identical": {
+   "ema_fast": 11819,
+   "ema_slow": 11819,
+   "rsi": 11805,
+   "atr": 11806
+  },
+  "one_sided": {
+   "ema_fast": 0,
+   "ema_slow": 0,
+   "rsi": 0,
+   "atr": 0
+  }
+ },
+ "contract": {
+  "symbol": "XAUUSD",
+  "digits": "2",
+  "contract_size": "100",
+  "tick_size": "0.01",
+  "tick_value": "1",
+  "volume_min": "0.01",
+  "volume_step": "0.01",
+  "stops_level_points": "100",
+  "freeze_level_points": "0",
+  "spread_floating": "1",
+  "swap_mode": "SYMBOL_SWAP_MODE_POINTS",
+  "swap_long": "-50.60069059",
+  "swap_short": "10.28863312",
+  "swap_triple_day": "WEDNESDAY",
+  "swap_sunday": "0",
+  "swap_monday": "1",
+  "swap_tuesday": "1",
+  "swap_wednesday": "3",
+  "swap_thursday": "1",
+  "swap_friday": "1",
+  "swap_saturday": "0",
+  "calc_mode": "SYMBOL_CALC_MODE_FOREX",
+  "execution_mode": "SYMBOL_TRADE_EXECUTION_INSTANT",
+  "filling_modes": "1",
+  "leverage": "100",
+  "first_ask": "4014.42",
+  "margin_at_first_ask": "401.44",
+  "quote_session_monday": "00:00-24:00",
+  "trade_session_monday": "01:05-23:59",
+  "quote_session_tuesday": "00:00-24:00",
+  "trade_session_tuesday": "01:05-23:59",
+  "quote_session_wednesday": "00:00-24:00",
+  "trade_session_wednesday": "01:05-23:59",
+  "quote_session_thursday": "00:00-24:00",
+  "trade_session_thursday": "01:05-23:59",
+  "quote_session_friday": "00:00-23:59",
+  "trade_session_friday": "01:05-23:59",
+  "terminal_build": "6230"
+ },
+ "tester": {
+  "data": [
+   "XAUUSD,H1: history begins from 2025.01.02 01:00",
+   "XAUUSD,H1 (ForexClub-MT5 Demo Server): generating based on real ticks",
+   "XAUUSD : real ticks begin from 2024.01.02 00:00:00"
+  ],
+  "ea": {
+   "level_retries": 0,
+   "delayed_entries": 0,
+   "lost_entries": 0
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{"event": "opened", "engine": "mt5", "utc": "2027-01-01T00:53:13+00:00", "command": "ema-case mt5-run holdout --open-holdout", "commit": "9c023faf6883e6d654f1ceb15d435380db3ed007"}
+{"event": "finished", "engine": "mt5", "utc": "2027-01-01T00:53:48+00:00", "detail": "report and export written"}
+{"event": "opened", "engine": "python", "utc": "2027-01-01T00:53:48+00:00", "command": "ema-case python-run holdout --open-holdout", "commit": "9c023faf6883e6d654f1ceb15d435380db3ed007"}
+{"event": "finished", "engine": "python", "utc": "2027-01-01T00:53:49+00:00", "detail": "results written"}
